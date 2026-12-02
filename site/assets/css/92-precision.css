@@ -1,0 +1,37 @@
+/* 92-precision.css — 정밀분석 탭. 기존 다크 테마 변수(--text, --dim, --border, --accent)만 사용 */
+.prc-wrap { padding: 4px 0 16px; min-width: 0; }
+.prc-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.prc-filters label { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: var(--dim); }
+.prc-filters select { background: rgba(255,255,255,.04); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; font-size: 12px; }
+.prc-meta { font-size: 10.5px; color: var(--dim); margin: -4px 0 8px; overflow-wrap: anywhere; }
+.prc-head { font-size: 11px; color: var(--dim); font-weight: 700; margin: 4px 0 8px; overflow-wrap: anywhere; }
+.prc-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+.prc-kpi { background: rgba(255,255,255,.02); border: 1px solid var(--border); border-radius: 10px; padding: 10px 8px; text-align: center; min-width: 0; }
+.prc-kpi .kl { font-size: 10px; color: var(--dim); font-weight: 700; margin-bottom: 4px; }
+.prc-kpi .kv { font-size: 17px; font-weight: 900; color: var(--text); overflow-wrap: anywhere; }
+.prc-kpi .kt { font-size: 10px; color: var(--dim); margin-top: 3px; overflow-wrap: anywhere; }
+.prc-story { background: rgba(56,189,248,.05); border: 1px solid rgba(56,189,248,.18); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.prc-story p { margin: 4px 0; font-size: 12px; line-height: 1.55; color: var(--text); }
+.prc-sec { border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; background: rgba(255,255,255,.015); }
+.prc-sec > summary { cursor: pointer; padding: 10px 12px; font-size: 13px; font-weight: 900; color: var(--accent); list-style-position: inside; }
+.prc-body { padding: 0 12px 12px; min-width: 0; }
+.prc-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.prc-tbl { width: 100%; border-collapse: collapse; font-size: 11px; }
+.prc-tbl th { padding: 6px; color: var(--dim); font-weight: 700; border-bottom: 1px solid var(--border); white-space: nowrap; text-align: center; }
+.prc-tbl td { padding: 6px; border-bottom: 1px solid rgba(255,255,255,.04); text-align: center; color: var(--text); }
+.prc-tbl td:first-child { text-align: left; white-space: nowrap; font-weight: 800; }
+.prc-tbl small { color: var(--dim); }
+.prc-note { font-size: 10.5px; color: var(--dim); margin: 6px 0; line-height: 1.5; }
+.prc-sub { font-size: 11px; font-weight: 800; color: var(--text); margin: 10px 0 4px; }
+.prc-warn { font-size: 11px; color: #fde68a; background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.25); border-radius: 8px; padding: 6px 8px; margin: 6px 0; }
+.prc-na { color: var(--dim); font-weight: 600; }
+.prc-up { color: #34d399; font-weight: 800; } .prc-down { color: #f87171; font-weight: 800; } .prc-flat { color: #fbbf24; font-weight: 800; }
+.prc-lv { padding: 1px 6px; border-radius: 6px; font-size: 10px; font-weight: 800; white-space: nowrap; }
+.prc-lv-confirmed { background: rgba(248,113,113,.15); color: #fca5a5; }
+.prc-lv-candidate { background: rgba(251,191,36,.12); color: #fde68a; }
+.prc-rep { font-size: 9px; color: #f9a8d4; font-weight: 800; }
+@media (max-width: 640px) {
+    .prc-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .prc-kpi .kv { font-size: 15px; }
+    .prc-sec > summary { font-size: 12.5px; }
+}

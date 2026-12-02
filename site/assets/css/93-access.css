@@ -1,0 +1,4 @@
+/* 93-access.css — 조회 전용 계정(운영 관리자 M 외)은 입력·수정 버튼을 숨긴다. 서버(SEC-04 S-05)가 최종 차단한다. */
+[data-can-write="0"] :is([onclick^="sv("],[onclick^="svSeat("],[onclick^="svEdit("],[onclick^="toggleGoalEdit("],[onclick^="jumpToPerf("],[onclick^="saveGoal("]) { display: none !important; }
+/* Google 로그인 모드: 아이디·비밀번호 입력, 비밀번호 변경 숨김 */
+[data-auth-mode="google"] :is(.login-field, #loginPw, .login-btn, #save-id-btn, [onclick^="openPwChange("]) { display: none !important; }

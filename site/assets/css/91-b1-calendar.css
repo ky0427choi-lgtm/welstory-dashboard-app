@@ -1,0 +1,42 @@
+[data-b1-staging] .login-field,
+[data-b1-staging] #loginPw,
+[data-b1-staging] #save-id-btn,
+[data-b1-staging] [onclick="doLogout()"],
+[data-b1-staging] [onclick^="openPwChange("] { display: none !important; }
+[data-b1-role="VIEWER"] :is([onclick^="sv("],[onclick^="svSeat("],[onclick^="svEdit("],[onclick^="toggleGoalEdit("],[onclick^="jumpToPerf("],[onclick^="saveGoal("]) { display:none !important; }
+[data-b1-staging] #b1-logout { margin: 5px 0 0 5px; }
+[data-b1-staging] .b1-calendar-tools { padding: 6px; overflow-wrap: anywhere; }
+[data-b1-staging] .b1-event-controls, [data-b1-staging] .b1-additional-sites {
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 6px;
+}
+[data-b1-staging] .b1-event-controls label, [data-b1-staging] .b1-additional-sites label {
+    display: inline-flex; align-items: center; gap: 5px; color: var(--text); font-size: 12px;
+}
+[data-b1-staging] #b1-event-type { color: var(--text); background: var(--surface); padding: 5px; }
+[data-b1-staging] #cal-days { min-width: 0; grid-template-columns: repeat(7,minmax(0,1fr)); }
+[data-b1-staging] button[data-b1-date] {
+    color: var(--text); min-width: 0; min-height: 40px; height:auto; aspect-ratio:auto;
+    display:flex; flex-direction:column; justify-content:center; gap: 2px; padding: 3px 1px;
+    /* Reset UA button chrome so the dark theme day cell matches the original div cell. */
+    background: transparent; border: 1px solid transparent; font: inherit; font-size: 11px; font-weight: 800;
+}
+[data-b1-staging] button[data-b1-date].today { background: rgba(56, 189, 248, .1); border-color: rgba(56, 189, 248, .3); }
+[data-b1-staging] button[data-b1-date].selected { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+[data-b1-staging] button[data-b1-date]:focus-visible { outline: 2px solid #bae6fd; outline-offset: -2px; }
+[data-b1-staging] .b1-batch-selected { outline: 2px solid #bae6fd; outline-offset: -2px; }
+[data-b1-staging] .b1-event-tag, [data-b1-staging] .b1-holiday {
+    width:max-content; max-width:100%; padding:1px 2px; border-radius:3px;
+    font-size:9px; line-height:1; white-space:nowrap; font-weight:800;
+}
+[data-b1-staging] .b1-FAMILY_DAY { color:#a7f3d0; background:#115e59; }
+[data-b1-staging] .b1-SPECIAL_MENU { color:#fde68a; background:#713f12; }
+[data-b1-staging] .b1-holiday { color:#fecaca; background:#7f1d1d; }
+[data-b1-staging] .b1-calendar-status, [data-b1-staging] .b1-calendar-stats {
+    font-size:11px; margin:3px 0; color:var(--text);
+}
+[data-b1-staging] .b1-confirm-dialog {
+    box-sizing:border-box; width:min(400px, calc(100vw - 28px)); margin:auto;
+    padding:16px; border:1px solid var(--border); border-radius:12px; color:var(--text); background:var(--surface);
+}
+[data-b1-staging] .b1-confirm-dialog::backdrop { background:rgba(0,0,0,.65); }
+[data-b1-staging] .b1-confirm-actions { display:flex; flex-wrap:wrap; justify-content:end; gap:8px; margin-top:12px; }

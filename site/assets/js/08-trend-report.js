@@ -487,7 +487,10 @@ function renderTrendReport() {
     const selectedSites = [...activeSites];
     const siteMasterMap = {};
     (window.D || []).forEach(row => { siteMasterMap[normalizeSiteKey(row['사업장명'])] = row; });
+    /* 실적데이터 '운영상태=휴무'인 날은 그 사업장을 입력 대상에서 제외한다(미입력으로 보지 않음). */
+    const closedSiteDates = new Set(recsToUse.filter(r => r.closed).map(r => r.date + '|' + normalizeSiteKey(r.siteName)));
     const siteOperatesMeal = (site, meal, dateYmd) => {
+        if (closedSiteDates.has(dateYmd + '|' + normalizeSiteKey(site))) return false;
         const master = siteMasterMap[normalizeSiteKey(site)];
         return masterOperatesMealOnDate(master, meal, dateYmd);
     };

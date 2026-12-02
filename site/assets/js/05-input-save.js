@@ -134,7 +134,8 @@ function normalizePerfRow(row) {
         DI_조식: n(row.DI_조식), DI_중식: n(row.DI_중식), DI_석식: n(row.DI_석식), DI_야식: n(row.DI_야식),
         TO_조식: n(row.TO_조식), TO_중식: n(row.TO_중식), TO_석식: n(row.TO_석식), TO_야식: n(row.TO_야식),
         도전매출: n(row.도전매출), 재료비: n(row.재료비),
-        식사특이사항: row.식사특이사항 || "", 기타특이사항: row.기타특이사항 || ""
+        식사특이사항: row.식사특이사항 || "", 기타특이사항: row.기타특이사항 || "",
+        closed: row.closed === true
     };
     ['DI', 'TO'].forEach(type => ['조식', '중식', '석식', '야식'].forEach(meal => {
         const key = `${type}_${meal}`;

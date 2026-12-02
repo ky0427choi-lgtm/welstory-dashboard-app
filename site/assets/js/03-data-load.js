@@ -19,7 +19,22 @@ async function _openDB() {
  */
 // ★ v4.6: JSONP 방식 폐기 (다중 구글 계정 쿠키 충돌로 인한 접근 불가 현상 방지)
 // 브라우저의 기본 fetch는 자격 증명(쿠키)을 전송하지 않으므로 GAS 익명 접근에 최적화됨.
+/* 조회(GET) 전용: 일시적 네트워크 오류·5xx(GAS 콜드스타트 등)는 최대 2회 재시도한다. */
 async function fetchJSONP(url) {
+    let lastErr;
+    for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt) await new Promise(r => setTimeout(r, 1500 * attempt));
+        try { return await _fetchJSONOnce(url); }
+        catch (e) {
+            lastErr = e;
+            const retryable = e instanceof TypeError || /HTTP Error: 5\d\d/.test(String(e && e.message));
+            if (!retryable) break;
+        }
+    }
+    throw lastErr;
+}
+
+async function _fetchJSONOnce(url) {
     try {
         // 기존 &callback= 파라미터 제거
         const cleanUrl = url.replace(/&callback=jsonp_cb_\d+/, '');
@@ -149,6 +164,7 @@ function _applyPerfData(d) {
     if (!d || !d.perf) return;
     const perfRows = d.perf.map(normalizePerfRow).filter(r => r.date && r.siteName);
     _gasPerfCache = perfRows;
+    window._mergedTrendCache = null; window._mergedTrendForceRefresh = true; /* 새 실적으로 추이 병합 재계산 */
     _gasForecastCache = (d.forecastHistory || []).map(normalizeForecastRow);
     _gasForecastAggMemo = {};
     

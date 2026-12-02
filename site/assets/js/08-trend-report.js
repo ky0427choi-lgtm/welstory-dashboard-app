@@ -336,8 +336,21 @@ function getMergedTrendData() {
         if (sName === "sdr" || sName === "SDR") sName = "SDR";
 
         const key = `${b.date}|${sName}`;
+        // '식수추이_연동' 행은 DI/TO가 분리된 실제 끼니 실적이므로 실적 행과 같은 형식으로 둔다.
+        const linked = b.di !== undefined || b.to !== undefined;
         if (!mergedMap[key]) {
-            mergedMap[key] = { date: b.date, siteName: sName, region: b.region, isBaseline: true };
+            mergedMap[key] = linked
+                ? { date: b.date, siteName: sName, region: b.region, isBaseline: false, isLinked: true,
+                    entered_DI_조식: false, entered_DI_중식: false, entered_DI_석식: false, entered_DI_야식: false,
+                    entered_TO_조식: false, entered_TO_중식: false, entered_TO_석식: false, entered_TO_야식: false }
+                : { date: b.date, siteName: sName, region: b.region, isBaseline: true };
+        }
+        if (linked) {
+            mergedMap[key][`DI_${b.meal}`] = n(b.di);
+            mergedMap[key][`TO_${b.meal}`] = n(b.to);
+            mergedMap[key][`entered_DI_${b.meal}`] = true;
+            mergedMap[key][`entered_TO_${b.meal}`] = true;
+            return;
         }
         mergedMap[key][`DI_${b.meal}`] = n(b.actual);
         mergedMap[key][`TO_${b.meal}`] = 0;

@@ -637,7 +637,7 @@ function renderTrendReport() {
     window._trCtx = {
         filtRecs, dates, sites: activeSites, availableSites: siteSelection.availableSites, wdDates, lowDates, weDates, normalDates, normalDates30, normalCandidateDates,
         byDate, byDateDI, byDateTO, normAvg, lowAvg, dropPct, mk, mkColor, getMkVal, normVals, regionLabel, selectedSites,
-        prevAvg, diffMoM, isCompleteDate, isActualCompleteDate, currentPeriodIsPartial, latestActualDate
+        prevAvg, diffMoM, isCompleteDate, isActualCompleteDate, currentPeriodIsPartial, latestActualDate, siteOperatesMeal
     };
     /* patternResult는 renderTabTrend 내부에서 계산되어 지역 스코프에 존재 */
 

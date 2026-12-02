@@ -74,6 +74,11 @@
         var r = WellPrecision.analyze({
             records: ctx.filtRecs || [], sites: sites, meal: mk, channel: channel, from: range.from, to: range.to,
             holidays: holidayMap(), today: todayKst(), seats: seats,
+            /* 추이 탭과 같은 완전입력 기준: 사업장현황상 그날 해당 끼니를 운영하는 사업장만 입력 대상 */
+            operatesOn: typeof ctx.siteOperatesMeal === 'function' ? function (s, d, meal) {
+                meal = meal || mk;
+                return meal === '합계' ? ['조식', '중식', '석식', '야식'].some(function (m) { return ctx.siteOperatesMeal(s, m, d); }) : ctx.siteOperatesMeal(s, meal, d);
+            } : null,
             eventTypes: function (d) { return window.WellB1 && window.WellB1.eventTypesFor ? window.WellB1.eventTypesFor(sites, d) : []; },
             forecasts: window._gasForecastCache || [], weather: window._weatherObservations || []
         });

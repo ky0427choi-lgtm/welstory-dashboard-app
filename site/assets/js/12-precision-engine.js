@@ -150,13 +150,16 @@
         uniqueRows.forEach(function (r) { (idx[r.date] = idx[r.date] || []).push(r); });
         for (var d = first; d <= last; d = addDays(d, 1)) {
             var list = idx[d] || [], entered = [], missing = [], value = 0, baselineRows = 0;
-            expected.forEach(function (s) {
+            /* 선택적 opt.operatesOn(site, date): 그날 해당 끼니를 운영하는 사업장만 입력 대상으로 본다
+               (추이 탭의 사업장현황 기준 완전입력 판정과 동일). 없으면 기존 규칙(데이터가 있는 모든 사업장). */
+            var expectedToday = typeof opt.operatesOn === 'function' ? expected.filter(function (s) { return opt.operatesOn(s, d, opt.meal); }) : expected;
+            expectedToday.forEach(function (s) {
                 var r = list.filter(function (x) { return x.siteName === s; })[0];
                 var v = r ? valueFor(r, opt.meal, opt.channel) : null;
                 if (v === null) missing.push(s); else { entered.push(s); value += v; if (r.isBaseline) baselineRows++; }
             });
             var cls = classifyDate(d, opt);
-            var status = !expected.length || !entered.length ? 'none' : (missing.length ? 'partial' : 'complete');
+            var status = !expectedToday.length || !entered.length ? 'none' : (missing.length ? 'partial' : 'complete');
             days.push({
                 date: d, dow: cls.dow, cls: cls.primary, tags: cls.tags, holidayName: cls.holidayName,
                 status: status, value: status === 'complete' ? value : null, partialValue: status === 'partial' ? value : null,
@@ -629,7 +632,8 @@
         var opt = {
             sites: input.sites || [], meal: input.meal || '중식', channel: input.channel || 'ALL',
             from: input.from || null, to: input.to || null, holidays: input.holidays || {},
-            eventTypes: input.eventTypes || function () { return []; }, today: input.today || null
+            eventTypes: input.eventTypes || function () { return []; }, today: input.today || null,
+            operatesOn: typeof input.operatesOn === 'function' ? input.operatesOn : null
         };
         var records = recordsIn;
         var daily = buildDaily(records, opt);
